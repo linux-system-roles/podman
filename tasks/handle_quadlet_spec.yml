@@ -44,7 +44,7 @@
       d(podman_run_as_user) }}"
     __podman_systemd_unit_scope: "{{
       __podman_quadlet_spec_item['systemd_unit_scope'] |
-      d(podman_systemd_unit_scope) }}"
+      d(podman_systemd_unit_scope | d(none)) }}"
     __podman_state: "{{ __state }}"
     __podman_pull_image: "{{ __podman_quadlet_spec_item['pull_image'] |
       d(podman_pull_image) }}"
@@ -242,7 +242,7 @@
       else podman_registry_password }}"
     __podman_validate_certs: "{{ __podman_quadlet_spec_item['validate_certs']
       if 'validate_certs' in __podman_quadlet_spec_item
-      else podman_validate_certs }}"
+      else podman_validate_certs | d(none) }}"
   no_log: "{{ podman_secure_logging }}"
 
 - name: Cleanup quadlets

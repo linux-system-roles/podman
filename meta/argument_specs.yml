@@ -10,7 +10,8 @@ argument_specs:
       and related containers.conf settings.
     options:
       podman_kube_specs:
-        type: raw
+        type: list
+        elements: dict
         default: []
         description: >
           List of Kubernetes pod specifications to manage with Podman.
@@ -68,19 +69,17 @@ argument_specs:
           Per-spec `run_as_user` overrides this. The user must already
           exist and be present in `/etc/subuid` and `/etc/subgid`.
       podman_run_as_group:
-        type: raw
-        default: null
+        type: str
         description: >
-          The default group for rootless containers. Accepts a group
-          name string or `null` to determine the group from the user on
-          the managed host. Per-spec `run_as_group` overrides this. The
-          group must already exist.
+          The default group for rootless containers. If not set, the
+          group is determined from the user information on the managed
+          host. Per-spec `run_as_group` overrides this. The group must
+          already exist.
       podman_systemd_unit_scope:
-        type: raw
-        default: null
+        type: str
         description: >
           The default systemd scope for generated units. Accepts
-          `user`, `system`, or `null` to use `user` for rootless
+          `user` or `system`. If not set, `user` is used for rootless
           containers and `system` for root containers. Per-spec
           `systemd_unit_scope` overrides this.
       podman_containers_conf:
@@ -112,7 +111,8 @@ argument_specs:
           managed when running as root, otherwise user settings are
           managed.
       podman_quadlet_specs:
-        type: raw
+        type: list
+        elements: dict
         default: []
         description: >
           List of Quadlet specifications. Each item is a dictionary
@@ -121,7 +121,8 @@ argument_specs:
           section dictionaries such as `Container` or `Kube`, plus
           `restarts` and `restarts_on` for dependency restarts.
       podman_secrets:
-        type: raw
+        type: list
+        elements: dict
         default: []
         description: >
           List of secret specifications in the same format as
@@ -293,12 +294,11 @@ argument_specs:
             description: >
               Inline TLS CA certificate content to write to `ca_cert`.
       podman_validate_certs:
-        type: raw
-        default: null
+        type: bool
         description: >
-          Whether image pulls validate TLS certificates. Accepts a
-          boolean or `null` to use the `containers.podman.podman_image`
-          module default. Per-spec `validate_certs` overrides this.
+          Whether image pulls validate TLS certificates. If not set,
+          the `containers.podman.podman_image` module default is used.
+          Per-spec `validate_certs` overrides this.
       podman_prune_images:
         type: bool
         default: false
@@ -306,13 +306,12 @@ argument_specs:
           Whether to prune unused images before pulling new images and
           after removing kube or Quadlet specs.
       podman_transactional_update_reboot_ok:
-        type: raw
-        default: null
+        type: bool
         description: >
           Whether to permit reboots required by transactional updates.
-          Set to `true` to allow reboots, `false` to skip the reboot, or
-          `null` so the role fails if a reboot is required. Ignored on
-          non-transactional systems.
+          Set to `true` to allow reboots, `false` to skip the reboot.
+          If not set, the role fails if a reboot is required. Ignored
+          on non-transactional systems.
       podman_use_new_toml_formatter:
         type: bool
         default: false

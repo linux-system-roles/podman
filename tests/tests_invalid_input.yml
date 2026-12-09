@@ -247,6 +247,8 @@
                 - >-
                   'podman_kube_specs must be a list of dictionaries' in
                   __invalid_input_failure_messages
+                  or 'unable to convert to dict' in
+                  __invalid_input_failure_messages
 
         - name: Assert podman_kube_specs as string was rejected
           ansible.builtin.assert:
@@ -299,6 +301,8 @@
                 - >-
                   'podman_quadlet_specs must be a list of dictionaries' in
                   __invalid_input_failure_messages
+                  or 'unable to convert to dict' in
+                  __invalid_input_failure_messages
 
         - name: Assert podman_quadlet_specs as string was rejected
           ansible.builtin.assert:
@@ -323,6 +327,8 @@
               when:
                 - >-
                   'podman_secrets must be a list of dictionaries' in
+                  __invalid_input_failure_messages
+                  or 'unable to convert to dict' in
                   __invalid_input_failure_messages
 
         - name: Assert podman_secrets as string was rejected
@@ -393,6 +399,8 @@
                 - >-
                   'podman_validate_certs must be null or a boolean' in
                   __invalid_input_failure_messages
+                  or 'unable to convert to bool' in
+                  __invalid_input_failure_messages
 
         - name: Assert podman_validate_certs as string was rejected
           ansible.builtin.assert:
@@ -417,6 +425,8 @@
               when:
                 - >-
                   'podman_transactional_update_reboot_ok must be null or a boolean' in
+                  __invalid_input_failure_messages
+                  or 'unable to convert to bool' in
                   __invalid_input_failure_messages
 
         - name: Assert transactional_update_reboot_ok as string was rejected
@@ -453,6 +463,89 @@
               assert_role_vars should reject
               podman_credential_files mode when given a boolean value
 
+        # ====================================================
+        # Section 4: explicit null behaves like unset
+        # Inventories carrying var: null (copied from the old
+        # defaults) must keep working exactly like unset.
+        # Assisted by OpenCode using model(s) GLM-5.3
+        # ====================================================
+        - name: Verify that null podman_run_as_group behaves like unset
+          block:
+            - name: Run role with null podman_run_as_group
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                podman_run_as_group: null
+
+            - name: Mark null podman_run_as_group succeeded
+              ansible.builtin.set_fact:
+                __null_run_as_group_succeeded: true
+
+        - name: Assert null podman_run_as_group behaves like unset
+          ansible.builtin.assert:
+            that:
+              - __null_run_as_group_succeeded | default(false)
+            fail_msg: >-
+              Setting podman_run_as_group to null must behave exactly
+              like leaving it unset
+
+        - name: Verify that null podman_systemd_unit_scope behaves like unset
+          block:
+            - name: Run role with null podman_systemd_unit_scope
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                podman_systemd_unit_scope: null
+
+            - name: Mark null podman_systemd_unit_scope succeeded
+              ansible.builtin.set_fact:
+                __null_systemd_unit_scope_succeeded: true
+
+        - name: Assert null podman_systemd_unit_scope behaves like unset
+          ansible.builtin.assert:
+            that:
+              - __null_systemd_unit_scope_succeeded | default(false)
+            fail_msg: >-
+              Setting podman_systemd_unit_scope to null must behave
+              exactly like leaving it unset
+
+        - name: Verify that null podman_validate_certs behaves like unset
+          block:
+            - name: Run role with null podman_validate_certs
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                podman_validate_certs: null
+
+            - name: Mark null podman_validate_certs succeeded
+              ansible.builtin.set_fact:
+                __null_validate_certs_succeeded: true
+
+        - name: Assert null podman_validate_certs behaves like unset
+          ansible.builtin.assert:
+            that:
+              - __null_validate_certs_succeeded | default(false)
+            fail_msg: >-
+              Setting podman_validate_certs to null must behave exactly
+              like leaving it unset
+
+        - name: Verify that null podman_transactional_update_reboot_ok
+            behaves like unset
+          block:
+            - name: Run role with null podman_transactional_update_reboot_ok
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                podman_transactional_update_reboot_ok: null
+
+            - name: Mark null podman_transactional_update_reboot_ok succeeded
+              ansible.builtin.set_fact:
+                __null_tu_reboot_ok_succeeded: true
+
+        - name: Assert null podman_transactional_update_reboot_ok like unset
+          ansible.builtin.assert:
+            that:
+              - __null_tu_reboot_ok_succeeded | default(false)
+            fail_msg: >-
+              Setting podman_transactional_update_reboot_ok to null must
+              behave exactly like leaving it unset
+
       always:
         - name: Clear test facts
           ansible.builtin.set_fact:
@@ -473,4 +566,8 @@
             __invalid_input_validate_certs_string_failed:
             __invalid_input_tu_reboot_string_failed:
             __invalid_input_cred_mode_bool_failed:
+            __null_run_as_group_succeeded:
+            __null_systemd_unit_scope_succeeded:
+            __null_validate_certs_succeeded:
+            __null_tu_reboot_ok_succeeded:
           tags: tests::cleanup

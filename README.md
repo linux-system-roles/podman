@@ -356,7 +356,8 @@ defined the role falls back to the output of `whoami` on the managed host.
 
 This is the name of the group to use for all rootless containers.  You can also
 specify per-container group name with `run_as_group` in `podman_kube_specs`.
-NOTE: The group must already exist - the role will not create one.
+NOTE: The group must already exist - the role will not create one.  If this is
+not set, the group is determined from the user information on the managed host.
 
 ### podman_systemd_unit_scope
 
@@ -596,9 +597,9 @@ the Ansible Vault encrypted `private_key_content` to
 
 ### podman_validate_certs
 
-Boolean - default is null - use this to control if pulling images from
-registries will validate TLS certs or not.  The default `null` means to use
-whatever is the default used by the `containers.podman.podman_image` module. You
+Boolean - by default this is not set - use this to control if pulling images
+from registries will validate TLS certs or not.  If this is not set, the
+default used by the `containers.podman.podman_image` module applies. You
 can override this on a per-spec basis using `validate_certs`.
 
 ### podman_prune_images
