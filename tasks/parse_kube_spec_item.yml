@@ -76,7 +76,8 @@
             __podman_kube_spec_item.get('registry_username', podman_registry_username) }}"
           registry_password: "{{
             __podman_kube_spec_item.get('registry_password', podman_registry_password) }}"
-          validate_certs: "{{ __podman_kube_spec_item.get('validate_certs', podman_validate_certs) }}"
+          validate_certs: "{{ __podman_kube_spec_item.get('validate_certs',
+            podman_validate_certs | d(none)) }}"
           run_as_group: "{{ __podman_kube_spec_item.get('run_as_group', none) }}"
           activate_systemd_unit: "{{ __kube_activate_systemd_unit }}"
           service_name: "{{ __kube_service_name.stdout | d('')

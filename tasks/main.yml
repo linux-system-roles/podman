@@ -49,8 +49,7 @@
       reboot:
         msg: Rebooting the system to apply transactional update changes.
       when:
-        - podman_transactional_update_reboot_ok is not none
-        - podman_transactional_update_reboot_ok | bool
+        - podman_transactional_update_reboot_ok | d(false) | bool
 
     - name: Fail if reboot is needed and not set
       fail:
@@ -58,7 +57,7 @@
           Reboot is required but not allowed. Please set
           'podman_transactional_update_reboot_ok' to proceed.
       when:
-        - podman_transactional_update_reboot_ok is none
+        - podman_transactional_update_reboot_ok | d(none) is none
 
 - name: Get podman version
   check_mode: false
