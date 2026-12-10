@@ -46,19 +46,6 @@ podman_run_as_user: "{{ ansible_user if (podman_run_as_ansible_user | bool and a
   else __podman_whoami.stdout if (podman_run_as_ansible_user | bool and __podman_whoami.stdout is defined)
   else 'root' }}"
 
-# The default group to run as - can be set per container to override
-# this in the podman_kube_specs list element using "run_as_group: name"
-# The default 'null' means determine the group from the user information
-# from the managed host
-podman_run_as_group: null
-
-# By default, the scope will be user for rootless containers, and
-# system for root containers.  You can override this for all containers
-# by setting podman_systemd_unit_scope.  You can also specify the scope
-# per container to override this and the default setting, by using
-# "system_unit_scope: value" in the podman_kube_specs list element.
-podman_systemd_unit_scope: null
-
 # containers.conf(5) settings, these will be provided in a drop-in
 # TOML file at __podman_containers_conf_system
 podman_containers_conf: {}
@@ -138,19 +125,9 @@ podman_credential_files: []
 # certificates and keys used to connect to registries
 podman_registry_certificates: []
 
-# Can set to true or false to control if pulling images from
-# registries will validate the TLS certs.
-# The default null means to use whatever is the default used
-# by the containers.podman.podman_image module
-# You can override this on a per-spec basis using validate_certs
-podman_validate_certs: null
-
 # Prune unused images - when removing quadlets/kube specs,
 # and before pulling new images during create/update
 podman_prune_images: false
-
-# var to manage reboots for transactional update systems
-podman_transactional_update_reboot_ok: null
 
 # var to set to use new TOML formatter
 podman_use_new_toml_formatter: false

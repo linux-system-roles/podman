@@ -68,7 +68,8 @@
     __kube_rootless: "{{ __kube_user != 'root' }}"
     __kube_file_field: "{{ __podman_kube_spec_item.get('kube_file') }}"
     __kube_systemd_unit_scope: "{{
-      __podman_kube_spec_item.get('systemd_unit_scope', podman_systemd_unit_scope) }}"
+      __podman_kube_spec_item.get('systemd_unit_scope',
+        podman_systemd_unit_scope | d(none)) }}"
     __kube_systemd_scope: "{{ __kube_systemd_unit_scope
       if __kube_systemd_unit_scope and __kube_systemd_unit_scope | length > 0
       else __kube_rootless | ternary('user', 'system') }}"

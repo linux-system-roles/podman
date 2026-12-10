@@ -10,7 +10,7 @@
         state: directory
         owner: "{{ podman_run_as_user }}"
         group: "{{ podman_run_as_group if
-          podman_run_as_group is not none else omit }}"
+          podman_run_as_group | d(none) is not none else omit }}"
         mode: "{{ __podman_parent_mode
           if __storage_parent_path == __podman_parent_path
           else __podman_etc_containers_mode
@@ -23,7 +23,7 @@
         dest: "{{ __podman_storage_conf_file }}"
         owner: "{{ podman_run_as_user }}"
         group: "{{ podman_run_as_group if
-          podman_run_as_group is not none else omit }}"
+          podman_run_as_group | d(none) is not none else omit }}"
         mode: "0644"
       vars:
         header: "{{ lookup('template', 'get_ansible_managed.j2') }}"

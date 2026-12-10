@@ -28,7 +28,7 @@
       {% set item_group = __podman_spec_item.get("run_as_group") %}
       {%- if item_group and item_group | length > 0 -%}
       {{ item_group }}
-      {%- elif podman_run_as_group is not none -%}
+      {%- elif podman_run_as_group | d(none) is not none -%}
       {{ podman_run_as_group }}
       {%- else -%}
       {{ ansible_facts["getent_passwd"][__podman_handle_user][2] }}

@@ -15,7 +15,7 @@
   vars:
     __podman_spec_scope: "{{
       __podman_restart_spec_item['systemd_unit_scope'] |
-      d(podman_systemd_unit_scope) }}"
+      d(podman_systemd_unit_scope | d(none)) }}"
     __podman_spec_systemd_scope: "{{ __podman_spec_scope
       if __podman_spec_scope and __podman_spec_scope | length > 0
       else __podman_spec_rootless | ternary('user', 'system') }}"
