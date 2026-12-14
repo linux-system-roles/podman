@@ -590,7 +590,8 @@ output of <code>whoami</code> on the managed host.</p>
 <p>This is the name of the group to use for all rootless containers. You
 can also specify per-container group name with <code>run_as_group</code>
 in <code>podman_kube_specs</code>. NOTE: The group must already exist -
-the role will not create one.</p>
+the role will not create one. If this is not set, the group is
+determined from the user information on the managed host.</p>
 <h2 id="podman_systemd_unit_scope">podman_systemd_unit_scope</h2>
 <p>This is systemd scope to use by default for all systemd units. You
 can also specify per-container scope with
@@ -836,11 +837,11 @@ copy the local file <code>ca.crt</code> looked up from the usual Ansible
 file lookup path to
 <code>/etc/containers/certs.d/quay.io:5000/ca.crt</code>.</p>
 <h2 id="podman_validate_certs">podman_validate_certs</h2>
-<p>Boolean - default is null - use this to control if pulling images
-from registries will validate TLS certs or not. The default
-<code>null</code> means to use whatever is the default used by the
-<code>containers.podman.podman_image</code> module. You can override
-this on a per-spec basis using <code>validate_certs</code>.</p>
+<p>Boolean - by default this is not set - use this to control if pulling
+images from registries will validate TLS certs or not. If this is not
+set, the default used by the <code>containers.podman.podman_image</code>
+module applies. You can override this on a per-spec basis using
+<code>validate_certs</code>.</p>
 <h2 id="podman_prune_images">podman_prune_images</h2>
 <p>Boolean - default is <code>false</code> - set this to
 <code>true</code> to remove unused images. The removal runs in two
