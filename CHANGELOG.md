@@ -1,6 +1,14 @@
 Changelog
 =========
 
+[1.15.1] - 2026-12-16
+--------------------
+
+### Other Changes
+
+- refactor: remove null placeholders in favor of argument_specs validation (#365)
+- ci: install virtualenv<21.16 for the ansible-test py39 job (#366)
+
 [1.15.0] - 2026-11-23
 --------------------
 
